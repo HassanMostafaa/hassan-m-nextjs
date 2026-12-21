@@ -58,23 +58,28 @@ const experience = [
 const skills = [
   {
     group: "Web & mobile",
-    items: "TypeScript, JavaScript, React, Next.js, React Native, HTML, CSS, Tailwind CSS, Material UI",
+    items:
+      "TypeScript, JavaScript, React, Next.js, React Native, HTML, CSS, Tailwind CSS, Material UI",
   },
   {
     group: "CMS & commerce",
-    items: "Sitecore JSS, Strapi, caisy.io, Builder.io, Contentful, Saleor, headless CMS integration",
+    items:
+      "Sitecore JSS, Strapi, caisy.io, Builder.io, Contentful, Saleor, headless CMS integration",
   },
   {
     group: "Backend & data",
-    items: "Node.js, Bun, REST APIs, GraphQL, MongoDB, Convex, PostgreSQL, Firebase, Supabase",
+    items:
+      "Node.js, Bun, REST APIs, GraphQL, MongoDB, Convex, PostgreSQL, Firebase, Supabase",
   },
   {
     group: "Architecture & delivery",
-    items: "SSR, SSG, CSR, SEO, analytics, performance, accessibility, CI/CD, Git, Docker",
+    items:
+      "SSR, SSG, CSR, SEO, analytics, performance, accessibility, CI/CD, Git, Docker",
   },
   {
     group: "State & testing",
-    items: "Redux Toolkit, Zustand, React Context, Jest, Puppeteer, Storybook, frontend testing",
+    items:
+      "Redux Toolkit, Zustand, React Context, Jest, Puppeteer, Storybook, frontend testing",
   },
 ];
 
@@ -104,13 +109,15 @@ const credentials = [
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-12 sm:gap-24 sm:px-10 sm:py-20">
-      <section className="flex flex-col gap-8 border-b border-border-strong pb-12 sm:pb-16">
-        <p className="text-xs tracking-[0.18em] text-brand">ABOUT</p>
-        <h1 className="max-w-5xl text-4xl leading-tight font-light text-foreground sm:text-6xl">
-          Software engineer building thoughtful web and mobile products.
-        </h1>
-        <p className="max-w-3xl text-lg leading-relaxed font-light text-muted sm:text-xl">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-12 sm:px-10 sm:py-20">
+      <section className="flex flex-col gap-10 border-b border-border-strong pb-12">
+        <div className="max-w-4xl">
+          <p className="text-xs text-brand">ABOUT</p>
+          <h1 className="text-4xl leading-tight font-light text-foreground sm:text-6xl">
+            A little about the person behind the pixels.{" "}
+          </h1>
+        </div>
+        <p className="max-w-4xl text-lg leading-relaxed font-light text-muted sm:text-xl">
           I’m Hassan Mohamed, a software engineer with 8 years of experience
           delivering web and mobile applications across React, Next.js, React
           Native, and headless CMS platforms. I work across architecture,
@@ -119,14 +126,14 @@ export default function AboutPage() {
         </p>
         <div className="flex flex-wrap gap-3">
           <Button href="/works">SELECTED WORK</Button>
-          <Button
-            href="mailto:hassan.mostafa2251@gmail.com"
-            variant="secondary"
-          >
+          <Button href="/contact" variant="secondary">
             CONTACT
           </Button>
         </div>
-        <nav aria-label="Professional profiles" className="flex flex-wrap gap-5">
+        <nav
+          aria-label="Professional profiles"
+          className="flex flex-wrap gap-5"
+        >
           <a
             href="https://www.linkedin.com/in/hassanmostafaa/"
             target="_blank"
@@ -155,11 +162,17 @@ export default function AboutPage() {
         </nav>
       </section>
 
-      <section aria-labelledby="experience-heading" className="flex flex-col gap-8 sm:gap-10">
+      <section
+        aria-labelledby="experience-heading"
+        className="flex flex-col gap-8 sm:gap-10"
+      >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-3">
             <p className="text-xs tracking-[0.18em] text-brand">EXPERIENCE</p>
-            <h2 id="experience-heading" className="text-3xl font-light text-foreground sm:text-4xl">
+            <h2
+              id="experience-heading"
+              className="text-3xl font-light text-foreground sm:text-4xl"
+            >
               Where I’ve worked
             </h2>
           </div>
@@ -179,7 +192,10 @@ export default function AboutPage() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {index < experience.length - 1 && (
-                  <span aria-hidden="true" className="w-px flex-1 bg-border-strong" />
+                  <span
+                    aria-hidden="true"
+                    className="w-px flex-1 bg-border-strong"
+                  />
                 )}
               </div>
 
@@ -216,13 +232,19 @@ export default function AboutPage() {
       <section aria-labelledby="skills-heading" className="flex flex-col gap-8">
         <div className="flex flex-col gap-3">
           <p className="text-xs tracking-[0.18em] text-brand">TOOLKIT</p>
-          <h2 id="skills-heading" className="text-3xl font-light text-foreground sm:text-4xl">
+          <h2
+            id="skills-heading"
+            className="text-3xl font-light text-foreground sm:text-4xl"
+          >
             Skills & technologies
           </h2>
         </div>
-        <dl className="grid gap-px border border-border-strong bg-border-strong sm:grid-cols-2">
+        <dl className="grid gap-2  sm:grid-cols-2">
           {skills.map((skill) => (
-            <div key={skill.group} className="flex flex-col gap-3 bg-background p-5 sm:p-7">
+            <div
+              key={skill.group}
+              className="flex flex-col gap-3 border border-border-strong bg-background p-5 sm:p-7"
+            >
               <dt className="text-base font-medium text-foreground">
                 {skill.group}
               </dt>
@@ -235,10 +257,16 @@ export default function AboutPage() {
       </section>
 
       <section className="grid gap-16 lg:grid-cols-2 lg:gap-20">
-        <section aria-labelledby="education-heading" className="flex flex-col gap-7">
+        <section
+          aria-labelledby="education-heading"
+          className="flex flex-col gap-7"
+        >
           <div className="flex flex-col gap-3">
             <p className="text-xs tracking-[0.18em] text-brand">EDUCATION</p>
-            <h2 id="education-heading" className="text-3xl font-light text-foreground sm:text-4xl">
+            <h2
+              id="education-heading"
+              className="text-3xl font-light text-foreground sm:text-4xl"
+            >
               Foundations
             </h2>
           </div>
@@ -257,10 +285,16 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="languages-heading" className="flex flex-col gap-7">
+        <section
+          aria-labelledby="languages-heading"
+          className="flex flex-col gap-7"
+        >
           <div className="flex flex-col gap-3">
             <p className="text-xs tracking-[0.18em] text-brand">LANGUAGES</p>
-            <h2 id="languages-heading" className="text-3xl font-light text-foreground sm:text-4xl">
+            <h2
+              id="languages-heading"
+              className="text-3xl font-light text-foreground sm:text-4xl"
+            >
               Communication
             </h2>
           </div>
@@ -277,17 +311,28 @@ export default function AboutPage() {
         </section>
       </section>
 
-      <section aria-labelledby="credentials-heading" className="flex flex-col gap-8">
+      <section
+        aria-labelledby="credentials-heading"
+        className="flex flex-col gap-8"
+      >
         <div className="flex flex-col gap-3">
-          <p className="text-xs tracking-[0.18em] text-brand">CONTINUOUS LEARNING</p>
-          <h2 id="credentials-heading" className="text-3xl font-light text-foreground sm:text-4xl">
+          <p className="text-xs tracking-[0.18em] text-brand">
+            CONTINUOUS LEARNING
+          </p>
+          <h2
+            id="credentials-heading"
+            className="text-3xl font-light text-foreground sm:text-4xl"
+          >
             Credentials & writing
           </h2>
         </div>
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col divide-y divide-border-strong border-y border-border-strong">
             {credentials.map((credential) => (
-              <article key={credential.title} className="flex flex-col gap-2 py-5">
+              <article
+                key={credential.title}
+                className="flex flex-col gap-2 py-5"
+              >
                 <a
                   href={credential.href}
                   target="_blank"
@@ -295,7 +340,8 @@ export default function AboutPage() {
                   data-motion-icon-group
                   className="inline-flex items-center gap-1 text-base font-medium text-foreground transition-colors hover:text-brand"
                 >
-                  {credential.title} <ArrowUpRight trigger="parent-hover" size={16} />
+                  {credential.title}{" "}
+                  <ArrowUpRight trigger="parent-hover" size={16} />
                 </a>
                 <p className="text-sm text-brand">{credential.organization}</p>
                 <p className="text-sm leading-relaxed text-muted">
@@ -330,9 +376,12 @@ export default function AboutPage() {
                 data-motion-icon-group
                 className="inline-flex items-center gap-1 text-base font-medium text-foreground transition-colors hover:text-brand"
               >
-                React Broken Layouter <ArrowUpRight trigger="parent-hover" size={16} />
+                React Broken Layouter{" "}
+                <ArrowUpRight trigger="parent-hover" size={16} />
               </Link>
-              <p className="text-sm text-brand">React · TypeScript · Open source</p>
+              <p className="text-sm text-brand">
+                React · TypeScript · Open source
+              </p>
               <p className="text-sm leading-relaxed text-muted">
                 A published utility for responsive masonry layouts, with
                 automatic height estimation, column distribution, spacing, and
@@ -346,7 +395,8 @@ export default function AboutPage() {
                   data-motion-icon-group
                   className="inline-flex items-center gap-1 text-brand hover:text-brand-hover"
                 >
-                  Documentation <ArrowUpRight trigger="parent-hover" size={14} />
+                  Documentation{" "}
+                  <ArrowUpRight trigger="parent-hover" size={14} />
                 </a>
                 <a
                   href="https://www.npmjs.com/package/react-broken-layouter"

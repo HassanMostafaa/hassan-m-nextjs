@@ -17,7 +17,7 @@ const items: IItem[] = [
       "Reusable React and Next.js interfaces engineered for performance, accessibility, and long-term maintainability.",
     button: {
       text: "FIND MORE",
-      href: "/",
+      href: "/works",
     },
   },
   {
@@ -26,7 +26,7 @@ const items: IItem[] = [
       "Content modeling and integrations across caisy, Strapi, Sitecore JSS, Saleor, and GraphQL-driven platforms.",
     button: {
       text: "MORE CMS",
-      href: "/",
+      href: "/publications",
     },
   },
   {
@@ -35,19 +35,23 @@ const items: IItem[] = [
       "Rendering strategy, responsive delivery, SEO, testing, CI/CD, and production support across complex product teams.",
     button: {
       text: "ABOUT QUALITY",
-      href: "/",
+      href: "/about",
     },
   },
 ];
 
 export const HomeFeatures = () => {
   return (
-    <div className="flex gap-6 container">
+    <section
+      id="services"
+      aria-label="Capabilities"
+      className="container grid gap-5 pb-12 sm:grid-cols-2 sm:gap-6 sm:pb-16 lg:grid-cols-3"
+    >
       {items?.map((card, index: number) => {
         return (
           <SimpleCard index={index} showCardNumber key={index} {...card} />
         );
       })}
-    </div>
+    </section>
   );
 };

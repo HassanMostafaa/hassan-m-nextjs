@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { chillax } from "@/src/assets/fonts/fonts";
 import "./globals.css";
 import { Header } from "@/src/components/header/Header";
+import { Footer } from "@/src/components/footer/Footer";
 
 export const metadata: Metadata = {
   title: {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
