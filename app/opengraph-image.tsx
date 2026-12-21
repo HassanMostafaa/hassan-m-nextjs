@@ -38,15 +38,16 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               color: "#9ccdff",
               fontSize: 58,
               lineHeight: 1.1,
               fontWeight: 500,
             }}
           >
-            Senior Frontend &amp;
-            <br />
-            Headless CMS Engineer
+            <span>Senior Frontend &amp;</span>
+            <span>Headless CMS Engineer</span>
           </div>
           <div style={{ color: "#9caec2", fontSize: 28 }}>
             Building scalable digital experiences · Dubai, UAE
