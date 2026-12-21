@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import { ArrowUpRight, BookOpen, Share2 } from "lucide-motion";
 import { Button } from "@/src/base-components/button/Button";
 import { featuredPublications, publications } from "@/src/data/publications";
+import { pageMetadata } from "@/src/data/site";
 
-export const metadata: Metadata = {
-  title: "Publications",
-  description:
-    "Articles and professional updates from Hassan Mohamed on frontend engineering, headless CMS, and e-commerce.",
-};
+export const metadata = pageMetadata(
+  "Publications",
+  "Articles, open-source documentation, and professional updates from Hassan Mohamed on frontend engineering, headless CMS, and e-commerce.",
+  "/publications",
+);
 
 export default function PublicationsPage() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-12 sm:gap-16 sm:px-10 sm:py-20">
+    <main className="container flex flex-col gap-12 py-12 sm:gap-16 sm:py-20">
       <header className="flex flex-col gap-4">
         <p className="text-xs tracking-[0.18em] text-brand">
           WRITING &amp; UPDATES

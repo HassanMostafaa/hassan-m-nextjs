@@ -1,19 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-motion";
 import { projects } from "@/src/data/projects";
 import { zeroPad } from "@/src/utils/helpers";
+import { pageMetadata } from "@/src/data/site";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
-  description:
-    "Selected frontend engineering, headless CMS, and digital product projects by Hassan Mohamed.",
-};
+export const metadata = pageMetadata(
+  "Selected Work",
+  "Explore frontend engineering, headless CMS, and digital product projects by Hassan Mohamed.",
+  "/works",
+);
 
 export default function WorksPage() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-12 sm:gap-14 sm:px-10 sm:py-20">
+    <main className="container flex flex-col gap-10 py-12 sm:gap-14 sm:py-20">
       <header className="flex flex-col gap-4">
         <p className="text-xs tracking-[0.18em] text-brand">PORTFOLIO</p>
         <h1 className="text-4xl font-light text-foreground sm:text-6xl">

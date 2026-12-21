@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-motion";
 import { ContactForm } from "@/src/components/contact/ContactForm";
+import { pageMetadata } from "@/src/data/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Hassan Mohamed about frontend engineering, web platforms, and headless CMS projects.",
-};
+export const metadata = pageMetadata(
+  "Contact",
+  "Contact Hassan Mohamed in Dubai about frontend engineering, web platforms, and headless CMS projects.",
+  "/contact",
+);
 
 const resumeUrl =
   "https://drive.google.com/file/d/1hDzCoElBvpNFbbov0QAsEh3Zm3nSSIvx/view?usp=sharing";
@@ -37,7 +37,7 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <main>
-      <div className="container flex flex-col gap-16 px-6 py-10 sm:gap-20 sm:py-10">
+      <div className="container flex flex-col gap-16 py-10 sm:gap-20 sm:py-10">
         <header className="flex flex-col gap-5">
           <p className="text-xs tracking-[0.18em] text-brand">CONTACT</p>
           <h1 className="max-w-4xl text-4xl leading-tight font-light text-foreground sm:text-6xl">

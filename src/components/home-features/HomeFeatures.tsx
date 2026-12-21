@@ -45,7 +45,7 @@ export const HomeFeatures = () => {
     <section
       id="services"
       aria-label="Capabilities"
-      className="container grid gap-5 pb-12 sm:grid-cols-2 sm:gap-6 sm:pb-16 lg:grid-cols-3"
+      className="container grid gap-5 pt-12 sm:grid-cols-2 sm:gap-6 sm:pt-16 lg:grid-cols-3"
     >
       {items?.map((card, index: number) => {
         return (

@@ -18,7 +18,9 @@ export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
 
@@ -29,7 +31,15 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: project.title,
     description: project.subtitle,
+    alternates: { canonical: `/works/${project.slug}` },
     openGraph: {
+      title: `${project.title} | Hassan Mohamed`,
+      description: project.subtitle,
+      type: "website",
+      images: [project.image.src],
+    },
+    twitter: {
+      card: "summary_large_image",
       title: `${project.title} | Hassan Mohamed`,
       description: project.subtitle,
       images: [project.image.src],
@@ -49,7 +59,7 @@ function ProjectLoading() {
   return (
     <main
       aria-busy="true"
-      className="mx-auto flex min-h-[60vh] w-full max-w-6xl flex-col gap-10 px-6 py-10 sm:px-10 sm:py-16"
+      className="container flex min-h-[60vh] flex-col gap-10 py-10 sm:py-16"
     >
       <Link
         href="/works"
@@ -77,7 +87,7 @@ async function ProjectContent({
   if (!project) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-10 sm:gap-14 sm:px-10 sm:py-16">
+    <main className="container flex flex-col gap-10 py-10 sm:gap-14 sm:py-16">
       <Link
         href="/works"
         data-motion-icon-group
@@ -116,9 +126,15 @@ async function ProjectContent({
       </div>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
-        <section aria-labelledby="project-overview" className="flex flex-col gap-5">
+        <section
+          aria-labelledby="project-overview"
+          className="flex flex-col gap-5"
+        >
           <p className="text-xs tracking-[0.18em] text-brand">OVERVIEW</p>
-          <h2 id="project-overview" className="text-2xl font-light text-foreground sm:text-3xl">
+          <h2
+            id="project-overview"
+            className="text-2xl font-light text-foreground sm:text-3xl"
+          >
             About the project
           </h2>
           <p className="max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
@@ -127,8 +143,14 @@ async function ProjectContent({
         </section>
 
         <aside className="flex flex-col gap-6">
-          <section aria-labelledby="project-stack" className="flex flex-col gap-4">
-            <h2 id="project-stack" className="text-xs tracking-[0.18em] text-brand">
+          <section
+            aria-labelledby="project-stack"
+            className="flex flex-col gap-4"
+          >
+            <h2
+              id="project-stack"
+              className="text-xs tracking-[0.18em] text-brand"
+            >
               TECHNOLOGY
             </h2>
             <ul className="flex flex-wrap gap-2">
@@ -144,7 +166,10 @@ async function ProjectContent({
           </section>
 
           {(project.websiteLink || project.sourceLink) && (
-            <section aria-label="Project links" className="flex flex-wrap gap-3">
+            <section
+              aria-label="Project links"
+              className="flex flex-wrap gap-3"
+            >
               {project.websiteLink && (
                 <Button
                   href={project.websiteLink}
@@ -173,7 +198,10 @@ async function ProjectContent({
         </aside>
       </div>
 
-      <nav aria-label="Adjacent projects" className="border-t border-border-strong pt-6">
+      <nav
+        aria-label="Adjacent projects"
+        className="border-t border-border-strong pt-6"
+      >
         {projects[projectIndex + 1] ? (
           <Link
             href={`/works/${projects[projectIndex + 1].slug}`}
@@ -181,9 +209,12 @@ async function ProjectContent({
             data-motion-icon-group
             className="group flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
-            <span className="text-xs tracking-[0.14em] text-muted">NEXT PROJECT</span>
+            <span className="text-xs tracking-[0.14em] text-muted">
+              NEXT PROJECT
+            </span>
             <span className="text-xl text-foreground transition-colors group-hover:text-brand sm:text-2xl">
-              {projects[projectIndex + 1].title} <ArrowRight trigger="parent-hover" size={18} />
+              {projects[projectIndex + 1].title}{" "}
+              <ArrowRight trigger="parent-hover" size={18} />
             </span>
           </Link>
         ) : (

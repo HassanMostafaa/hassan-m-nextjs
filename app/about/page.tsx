@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-motion";
 import { Button } from "@/src/base-components/button/Button";
+import { pageMetadata } from "@/src/data/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn about Hassan Mohamed's software engineering experience, technical skills, education, and credentials.",
-};
+export const metadata = pageMetadata(
+  "About",
+  "Learn about Hassan Mohamed’s software engineering experience, technical skills, education, and credentials.",
+  "/about",
+);
 
 const experience = [
   {
@@ -109,7 +109,7 @@ const credentials = [
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-12 sm:px-10 sm:py-20">
+    <main className="container flex flex-col gap-16 py-12 sm:py-20">
       <section className="flex flex-col gap-10 border-b border-border-strong pb-12">
         <div className="max-w-4xl">
           <p className="text-xs text-brand">ABOUT</p>
