@@ -72,7 +72,7 @@ export function ResumeModal() {
               data-motion-icon-group
               className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-brand"
             >
-              OPEN PDF <ArrowUpRight trigger="parent-hover" size={14} />
+              DOWNLOAD <ArrowUpRight trigger="parent-hover" size={14} />
             </a>
             <button
               ref={closeButtonRef}
