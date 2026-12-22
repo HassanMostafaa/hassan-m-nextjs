@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-motion";
 import { useResumeModalStore } from "@/src/store/useResumeModalStore";
 
-const resumePath = "/resume.pdf";
+// Ask built-in PDF viewers to size the page to the available viewer width.
+const resumePath = "/resume.pdf#view=FitH";
 
 export function ResumeModal() {
   const isOpen = useResumeModalStore((state) => state.isOpen);

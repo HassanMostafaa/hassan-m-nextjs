@@ -26,7 +26,7 @@ export const Header: React.FunctionComponent = () => {
           </Link>
 
           <div className="flex shrink-0 items-center gap-2 sm:order-3 sm:gap-3">
-            <span className="hidden sm:block">
+            <span className="">
               <ResumeButton
                 onMouseEnter={() => secondaryCTARef.current?.startAnimation()}
                 onMouseLeave={() => secondaryCTARef.current?.stopAnimation()}
