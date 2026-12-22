@@ -1,15 +1,13 @@
 import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-motion";
 import { ContactForm } from "@/src/components/contact/ContactForm";
 import { pageMetadata } from "@/src/data/site";
+import { ResumeButton } from "@/src/components/resume/ResumeButton";
 
 export const metadata = pageMetadata(
   "Contact",
   "Contact Hassan Mohamed in Dubai about frontend engineering, web platforms, and headless CMS projects.",
   "/contact",
 );
-
-const resumeUrl =
-  "https://drive.google.com/file/d/1hDzCoElBvpNFbbov0QAsEh3Zm3nSSIvx/view?usp=sharing";
 
 const contactDetails = [
   {
@@ -28,8 +26,6 @@ const contactDetails = [
   {
     label: "Resume",
     value: "View resume",
-    href: resumeUrl,
-    external: true,
     icon: FileText,
   },
 ];
@@ -76,17 +72,23 @@ export default function ContactPage() {
                       {detail.label}
                     </dt>
                     <dd className="break-words text-base text-foreground">
-                      {detail.href ? (
+                      {detail.label === "Resume" ? (
+                        <ResumeButton
+                          variant="text"
+                          size="sm"
+                          className="!h-auto !px-0 !py-0 !text-base !tracking-normal"
+                          endIcon={
+                            <ArrowUpRight trigger="parent-hover" size={14} />
+                          }
+                        >
+                          {detail.value}
+                        </ResumeButton>
+                      ) : detail.href ? (
                         <a
                           href={detail.href}
-                          target={detail.external ? "_blank" : undefined}
-                          rel={detail.external ? "noreferrer" : undefined}
                           className="inline-flex items-center gap-1 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                         >
                           {detail.value}
-                          {detail.external && (
-                            <ArrowUpRight trigger="parent-hover" size={14} />
-                          )}
                         </a>
                       ) : (
                         detail.value

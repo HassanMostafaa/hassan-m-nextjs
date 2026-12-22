@@ -10,10 +10,8 @@ import {
   Cpu,
 } from "lucide-motion";
 import { Button } from "@/src/base-components/button/Button";
+import { ResumeButton } from "@/src/components/resume/ResumeButton";
 import logo from "@/src/assets/brand/logo.svg";
-
-const resumeUrl =
-  "https://drive.google.com/file/d/1hDzCoElBvpNFbbov0QAsEh3Zm3nSSIvx/view?usp=sharing";
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/HassanMostafaa" },
@@ -78,15 +76,12 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button
-              href={resumeUrl}
-              target="_blank"
-              rel="noreferrer"
+            <ResumeButton
               variant="secondary"
               endIcon={<ArrowUpRight size={16} trigger="parent-hover" />}
             >
               RESUME
-            </Button>
+            </ResumeButton>
             {socialLinks.map(({ label, href }) => (
               <Button
                 key={label}

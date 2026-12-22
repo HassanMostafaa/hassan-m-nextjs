@@ -4,11 +4,9 @@ import logo from "@/src/assets/brand/logo.svg";
 import logoSmall from "@/src/assets/brand/logo-sm.svg";
 import Link from "next/link";
 import { Button } from "@/src/base-components/button/Button";
+import { ResumeButton } from "@/src/components/resume/ResumeButton";
 import { ArrowRightIcon, type ArrowRightIconHandle } from "lucide-animated";
 import { useRef } from "react";
-
-const resumeUrl =
-  "https://drive.google.com/file/d/1hDzCoElBvpNFbbov0QAsEh3Zm3nSSIvx/view?usp=sharing";
 
 const navLinks = [
   { label: "ABOUT", href: "/about" },
@@ -29,17 +27,14 @@ export const Header: React.FunctionComponent = () => {
 
           <div className="flex shrink-0 items-center gap-2 sm:order-3 sm:gap-3">
             <span className="hidden sm:block">
-              <Button
-                href={resumeUrl}
-                target="_blank"
+              <ResumeButton
                 onMouseEnter={() => secondaryCTARef.current?.startAnimation()}
                 onMouseLeave={() => secondaryCTARef.current?.stopAnimation()}
                 endIcon={<ArrowRightIcon ref={secondaryCTARef} size={20} />}
-                rel="noreferrer"
                 variant="secondary"
               >
                 RESUME
-              </Button>
+              </ResumeButton>
             </span>
             <Button href="/contact">LET’S TALK</Button>
           </div>

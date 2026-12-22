@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/src/components/header/Header";
 import { Footer } from "@/src/components/footer/Footer";
 import { siteUrl } from "@/src/data/site";
+import { ResumeModal } from "@/src/components/resume/ResumeModal";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <ResumeModal />
       </body>
     </html>
   );
