@@ -11,14 +11,14 @@ import { useRef } from "react";
 const navLinks = [
   { label: "ABOUT", href: "/about" },
   { label: "WORKS", href: "/works" },
-  { label: "WRITING", href: "/publications" },
+  { label: "WRITINGS", href: "/publications" },
 ];
 
 export const Header: React.FunctionComponent = () => {
   const secondaryCTARef = useRef<ArrowRightIconHandle>(null);
   return (
     <header className="sticky top-0 z-50 container py-2 sm:py-4">
-      <div className="flex min-h-15 flex-col gap-3 border border-border-strong bg-background/90 p-3 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:bg-background/45 sm:p-3">
+      <div className="flex min-h-15 flex-col gap-6 border border-border-strong bg-background/90 p-3 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:bg-background/45 sm:p-3">
         <div className="flex items-center justify-between sm:contents">
           <Link title="Home" href="/" aria-label="Home" className="shrink-0">
             <Image src={logo} alt="" className="hidden h-10 w-auto sm:block" />

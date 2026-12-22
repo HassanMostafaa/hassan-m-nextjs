@@ -4,8 +4,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-motion";
 import { useResumeModalStore } from "@/src/store/useResumeModalStore";
 
-// Ask built-in PDF viewers to size the page to the available viewer width.
-const resumePath = "/resume.pdf#view=FitH";
+const resumePath = "/resume.pdf";
 
 export function ResumeModal() {
   const isOpen = useResumeModalStore((state) => state.isOpen);
@@ -74,11 +73,26 @@ export function ResumeModal() {
             </button>
           </div>
         </header>
-        <iframe
-          src={resumePath}
-          title="Hassan Mohamed resume PDF"
-          className="min-h-0 w-full flex-1 bg-white"
-        />
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center md:hidden">
+            <p className="max-w-sm text-sm leading-6 text-muted-foreground">
+              Open the resume in your browser to view and scroll through every page.
+            </p>
+            <a
+              href={resumePath}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center justify-center border border-border-strong px-5 text-xs font-medium tracking-[0.12em] text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              OPEN FULL RESUME
+            </a>
+          </div>
+          <iframe
+            src={resumePath}
+            title="Hassan Mohamed resume PDF"
+            className="hidden min-h-0 w-full flex-1 bg-white md:block"
+          />
+        </div>
       </section>
     </div>
   );
