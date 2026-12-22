@@ -1,10 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUpRight, X } from "lucide-motion";
 import { useResumeModalStore } from "@/src/store/useResumeModalStore";
 
 const resumePath = "/resume.pdf";
+const ResumePdfViewer = dynamic(
+  () => import("@/src/components/resume/ResumePdfViewer"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-muted-foreground">
+        Loading resume…
+      </div>
+    ),
+  },
+);
 
 export function ResumeModal() {
   const isOpen = useResumeModalStore((state) => state.isOpen);
@@ -73,26 +85,7 @@ export function ResumeModal() {
             </button>
           </div>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col">
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center md:hidden">
-            <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-              Open the resume in your browser to view and scroll through every page.
-            </p>
-            <a
-              href={resumePath}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center border border-border-strong px-5 text-xs font-medium tracking-[0.12em] text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-            >
-              OPEN FULL RESUME
-            </a>
-          </div>
-          <iframe
-            src={resumePath}
-            title="Hassan Mohamed resume PDF"
-            className="hidden min-h-0 w-full flex-1 bg-white md:block"
-          />
-        </div>
+        <ResumePdfViewer />
       </section>
     </div>
   );
