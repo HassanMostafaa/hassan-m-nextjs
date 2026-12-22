@@ -36,7 +36,7 @@ export const HeroSection: FunctionComponent<IHeroSectionProps> = ({
   return (
     <section id="top" className={`container ${layoutClasses}`}>
       <div
-        className={`flex flex-col gap-6 ${portrait ? "items-start text-left" : "items-center text-center"}`}
+        className={`flex flex-col gap-3 md:gap-6 ${portrait ? "items-start text-left" : "items-center text-center"}`}
       >
         {showLocation && (
           <div
@@ -47,14 +47,14 @@ export const HeroSection: FunctionComponent<IHeroSectionProps> = ({
               size={20}
               className="shrink-0 text-brand"
             />
-            <span className="text-base font-light sm:text-lg">
+            <span className="text-sm font-light sm:text-lg">
               Dubai, United Arab Emirates
             </span>
           </div>
         )}
 
         {greeting ? (
-          <h1 className="text-4xl leading-tight font-light text-foreground">
+          <h1 className="text-3xl md:text-4xl leading-tight font-light text-foreground">
             {greeting}
           </h1>
         ) : (

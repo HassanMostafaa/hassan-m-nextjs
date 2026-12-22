@@ -21,23 +21,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "sidf",
-    title: "Saudi Industrial Development Fund (SIDF)",
+    slug: "caisy",
+    title: "caisy Headless CMS Platform",
     subtitle:
-      "Reusable, bilingual frontend experiences for SIDF, delivered as part of a frontend-led engineering team.",
-    stack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "GraphQL",
-      "Headless CMS",
-    ],
-    websiteLink: "https://sidf.gov.sa/openData",
-    image: sidfImage,
+      "Frontend product development and reusable CMS and e-commerce integration patterns.",
+    stack: ["React", "Next.js", "TypeScript", "GraphQL", "Storybook", "Saleor"],
+    websiteLink: "https://caisy.io/",
+    image: caisyImage,
     moreAbout:
-      "Shipped reusable, bilingual frontend experiences for the Saudi Industrial Development Fund as part of I-O Technologies' frontend-led delivery team. The work also included the SIDF open data site, which used the React Broken Layouter utility.",
+      "Contributed to the development and evolution of caisy, building and maintaining product features, resolving bugs, optimizing performance, and improving components and workflows. Worked with React, Next.js, TypeScript, and GraphQL, focusing on scalable architecture, reusable components, and developer experience.",
     sideText:
-      "Senior Software Engineer — led delivery with a team of three frontend engineers and one backend engineer.",
+      "Software Engineer — contributed to the CMS product and customer implementations.",
   },
   {
     slug: "saudi-ministry-of-culture",
@@ -98,23 +92,16 @@ export const projects: Project[] = [
       "Open-source project — a reusable layout utility with TypeScript support.",
   },
   {
-    slug: "caisy",
-    title: "caisy Headless CMS Platform",
+    slug: "sidf",
+    title: "Saudi Industrial Development Fund (SIDF)",
     subtitle:
-      "Frontend product development and reusable CMS and e-commerce integration patterns.",
-    stack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "GraphQL",
-      "Storybook",
-      "Saleor",
-    ],
-    websiteLink: "https://caisy.io/",
-    image: caisyImage,
+      "Reusable, bilingual frontend experiences for SIDF, delivered as part of a frontend-led engineering team.",
+    stack: ["React", "Next.js", "TypeScript", "GraphQL", "Headless CMS"],
+    websiteLink: "https://sidf.gov.sa/openData",
+    image: sidfImage,
     moreAbout:
-      "Contributed to the development and evolution of caisy, building and maintaining product features, resolving bugs, optimizing performance, and improving components and workflows. Worked with React, Next.js, TypeScript, and GraphQL, focusing on scalable architecture, reusable components, and developer experience.",
+      "Shipped reusable, bilingual frontend experiences for the Saudi Industrial Development Fund as part of I-O Technologies' frontend-led delivery team. The work also included the SIDF open data site, which used the React Broken Layouter utility.",
     sideText:
-      "Software Engineer — contributed to the CMS product and customer implementations.",
+      "Senior Software Engineer — led delivery with a team of three frontend engineers and one backend engineer.",
   },
 ];

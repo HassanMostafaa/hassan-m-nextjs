@@ -16,7 +16,9 @@ export function HomeRouteTeasers() {
         className="grid gap-6 border-t border-border-strong pt-10 sm:gap-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.65fr)] lg:items-end"
       >
         <div className="flex flex-col gap-4">
-          <p className="text-xs tracking-[0.18em] text-brand">A LITTLE ABOUT ME</p>
+          <p className="text-xs tracking-[0.18em] text-brand">
+            A LITTLE ABOUT ME
+          </p>
           <h2
             id="home-about-heading"
             className="max-w-3xl text-3xl leading-tight font-light text-foreground sm:text-5xl"
@@ -24,8 +26,8 @@ export function HomeRouteTeasers() {
             Engineering thoughtful digital products from Dubai.
           </h2>
           <p className="max-w-2xl text-base leading-relaxed font-light text-muted sm:text-lg">
-            I’m Hassan, a software engineer working across React, Next.js,
-            React Native, headless CMS, and the systems behind reliable product
+            I’m Hassan, a software engineer working across React, Next.js, React
+            Native, headless CMS, and the systems behind reliable product
             experiences.
           </p>
         </div>
@@ -46,11 +48,19 @@ export function HomeRouteTeasers() {
         </div>
       </section>
 
-      <section aria-labelledby="home-work-heading" className="flex flex-col gap-6">
+      <section
+        aria-labelledby="home-work-heading"
+        className="flex flex-col gap-6"
+      >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-2">
-            <p className="text-xs tracking-[0.18em] text-brand">SELECTED WORK</p>
-            <h2 id="home-work-heading" className="text-3xl font-light text-foreground sm:text-4xl">
+            <p className="text-xs tracking-[0.18em] text-brand">
+              SELECTED WORK
+            </p>
+            <h2
+              id="home-work-heading"
+              className="text-3xl font-light text-foreground sm:text-4xl"
+            >
               A few things I’ve helped build.
             </h2>
           </div>
@@ -111,7 +121,10 @@ export function HomeRouteTeasers() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-2">
             <p className="text-xs tracking-[0.18em] text-brand">PUBLICATIONS</p>
-            <h2 id="home-publications-heading" className="text-3xl font-light text-foreground sm:text-4xl">
+            <h2
+              id="home-publications-heading"
+              className="text-3xl font-light text-foreground sm:text-4xl"
+            >
               Notes, guides, and open source.
             </h2>
           </div>
@@ -165,7 +178,10 @@ export function HomeRouteTeasers() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex max-w-2xl flex-col gap-3">
             <p className="text-xs tracking-[0.18em] text-brand">GET IN TOUCH</p>
-            <h2 id="home-contact-heading" className="text-3xl leading-tight font-light text-foreground sm:text-5xl">
+            <h2
+              id="home-contact-heading"
+              className="text-3xl leading-tight font-light text-foreground sm:text-5xl"
+            >
               Have something good in mind?
             </h2>
             <p className="text-base leading-relaxed text-muted sm:text-lg">
