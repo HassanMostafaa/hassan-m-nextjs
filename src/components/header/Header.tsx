@@ -11,7 +11,7 @@ import { useRef } from "react";
 const navLinks = [
   { label: "ABOUT", href: "/about" },
   { label: "WORKS", href: "/works" },
-  { label: "WRITINGS", href: "/publications" },
+  { label: "PUBLICATIONS", href: "/publications" },
 ];
 
 export const Header: React.FunctionComponent = () => {

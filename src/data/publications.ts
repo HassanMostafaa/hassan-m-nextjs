@@ -17,6 +17,9 @@ export interface Publication {
   linkLabel?: string;
 }
 
+export const sitecoreCredentialUrl =
+  "https://www.credly.com/badges/4341bc27-14ee-4e76-8ae4-03bf4b9f7ee5/public_url";
+
 export const featuredPublications: FeaturedPublication[] = [
   {
     id: "linkedin-featured-post",

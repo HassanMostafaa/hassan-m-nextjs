@@ -2,6 +2,7 @@ import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-motion";
 import { ContactForm } from "@/src/components/contact/ContactForm";
 import { pageMetadata } from "@/src/data/site";
 import { ResumeButton } from "@/src/components/resume/ResumeButton";
+import Link from "next/link";
 
 export const metadata = pageMetadata(
   "Contact",
@@ -106,6 +107,17 @@ export default function ContactPage() {
               <h2 className="text-2xl font-light text-foreground sm:text-3xl">
                 Send me a note
               </h2>
+              <p className="text-muted text-xs">
+                Although noone really uses these forms so you can just reach me
+                via{" "}
+                <Link
+                  className="underline"
+                  target="_blank"
+                  href="https://wa.me/971509585217"
+                >
+                  WhatsApp
+                </Link>
+              </p>
             </div>
             <ContactForm />
           </div>

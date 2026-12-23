@@ -1,6 +1,10 @@
 import { ArrowUpRight, BookOpen, Share2 } from "lucide-motion";
 import { Button } from "@/src/base-components/button/Button";
-import { featuredPublications, publications } from "@/src/data/publications";
+import {
+  featuredPublications,
+  publications,
+  sitecoreCredentialUrl,
+} from "@/src/data/publications";
 import { pageMetadata } from "@/src/data/site";
 
 export const metadata = pageMetadata(
@@ -38,6 +42,31 @@ export default function PublicationsPage() {
             Features
           </h2>
         </div>
+
+        <article className="flex flex-col gap-4 border border-brand/50 bg-brand/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs tracking-[0.16em] text-brand">
+              VERIFIED ACHIEVEMENT · SITECORE · 2024
+            </p>
+            <h3 className="text-xl font-medium text-foreground sm:text-2xl">
+              Sitecore 10 Certified Developer
+            </h3>
+            <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              Professional certification in Sitecore architecture, content
+              management, and component development.
+            </p>
+          </div>
+          <Button
+            href={sitecoreCredentialUrl}
+            target="_blank"
+            rel="noreferrer"
+            variant="secondary"
+            className="shrink-0 self-start sm:self-auto"
+            endIcon={<ArrowUpRight size={16} trigger="parent-hover" />}
+          >
+            VERIFY CREDENTIAL
+          </Button>
+        </article>
 
         <div className="grid gap-6">
           {featuredPublications.map((item) => (

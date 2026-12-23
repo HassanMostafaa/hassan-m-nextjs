@@ -10,7 +10,7 @@ export default function Home() {
         showLocation
         greeting="Hi, this is Hassan Mohamed"
         title="Senior Frontend & Headless CMS Engineer"
-        subtitle="Building scalable Next.js systems, headless CMS architectures, and content-driven platforms from Dubai."
+        subtitle="Building scalable Next.js systems, headless CMS architectures, and content-driven platforms."
         portrait={portrait}
         portraitAlt="Hassan Mohamed, Senior Frontend and Headless CMS Engineer"
         button={{ text: "MORE ABOUT ME", href: "/about" }}

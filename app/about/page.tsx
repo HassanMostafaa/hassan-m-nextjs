@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-motion";
 import { Button } from "@/src/base-components/button/Button";
+import { CredlyBadge } from "@/src/components/credly/CredlyBadge";
 import { pageMetadata } from "@/src/data/site";
+import { sitecoreCredentialUrl } from "@/src/data/publications";
 
 export const metadata = pageMetadata(
   "About",
@@ -96,7 +98,7 @@ const credentials = [
     organization: "Sitecore · 2024",
     detail:
       "Sitecore architecture, content management, templates, layouts, and component development.",
-    href: "https://www.credly.com/badges/279227c1-c736-40b6-83e8-e508efdc3901/public_url",
+    href: sitecoreCredentialUrl,
   },
   {
     title: "Frontend Advanced Nanodegree",
@@ -347,6 +349,14 @@ export default function AboutPage() {
                 <p className="text-sm leading-relaxed text-muted">
                   {credential.detail}
                 </p>
+                {credential.title === "Sitecore 10 Certified Developer" && (
+                  <div className="mt-2 flex flex-col gap-2 self-start">
+                    <p className="text-xs tracking-[0.12em] text-muted">
+                      CREDLY VERIFIED BADGE
+                    </p>
+                    <CredlyBadge className="block h-[270px] w-[150px] shrink-0" />
+                  </div>
+                )}
               </article>
             ))}
           </div>

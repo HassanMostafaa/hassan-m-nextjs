@@ -1,47 +1,43 @@
 "use client";
 
 import { ValidationError, useForm } from "@formspree/react";
-import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { ArrowUpRight } from "lucide-motion";
 import { Button } from "@/src/base-components/button/Button";
 
 const FORM_ID = "mkjbqvdy";
-// Set false to keep the success confirmation on the contact page.
-const REDIRECT_TO_SUCCESS_PAGE = true;
 
 const fieldClassName =
   "w-full border border-border-strong bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand focus:ring-1 focus:ring-brand";
 
 export function ContactForm() {
-  const router = useRouter();
-  const hasRedirected = useRef(false);
   const [state, handleSubmit, reset] = useForm(FORM_ID);
 
-  useEffect(() => {
-    if (
-      state.succeeded &&
-      REDIRECT_TO_SUCCESS_PAGE &&
-      !hasRedirected.current
-    ) {
-      hasRedirected.current = true;
-      reset();
-      router.replace("/contact/thanks");
-    }
-  }, [reset, router, state.succeeded]);
-
-  if (state.succeeded && !REDIRECT_TO_SUCCESS_PAGE) {
+  if (state.succeeded) {
     return (
       <div
         role="status"
-        className="flex flex-col gap-3 border border-brand/30 bg-brand/5 p-5 sm:p-8"
+        className="flex min-h-64 flex-col justify-between gap-8 border border-brand/30 bg-brand/5 p-5 sm:p-8"
       >
-        <p className="text-xs tracking-[0.18em] text-brand">MESSAGE SENT</p>
-        <h3 className="text-2xl font-light text-foreground">
-          Thanks for reaching out.
-        </h3>
-        <p className="text-base leading-relaxed text-muted">
-          Your message was submitted successfully. I’ll be in touch soon.
-        </p>
+        <div className="flex flex-col gap-3">
+          <p className="text-xs tracking-[0.18em] text-brand">MESSAGE SENT</p>
+          <h3 className="text-2xl font-light text-foreground sm:text-3xl">
+            Thanks for reaching out.
+          </h3>
+          <p className="text-base leading-relaxed text-muted">
+            Your message was submitted successfully. I’ll be in touch soon.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button href="/">HOME</Button>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={reset}
+            endIcon={<ArrowUpRight trigger="parent-hover" size={16} />}
+          >
+            SEND ANOTHER MESSAGE
+          </Button>
+        </div>
       </div>
     );
   }
