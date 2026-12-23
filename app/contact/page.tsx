@@ -21,9 +21,10 @@ const contactDetails = [
     label: "Phone",
     value: "+971 50 958 5217",
     href: "tel:+971509585217",
+    whatsappHref: "https://wa.me/971509585217",
     icon: Phone,
   },
-  { label: "Location", value: "Dubai, UAE", icon: MapPin },
+  // { label: "Location", value: "Dubai, UAE", icon: MapPin },
   {
     label: "Resume",
     value: "View resume",
@@ -46,16 +47,19 @@ export default function ContactPage() {
           </p>
         </header>
 
-        <section className="grid gap-10 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <section className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-3">
               <p className="text-xs tracking-[0.16em] text-brand">DETAILS</p>
               <h2 className="text-2xl font-light text-foreground sm:text-3xl">
                 Reach me directly
               </h2>
+              <p className="text-muted text-xs">
+                Contact and location information
+              </p>
             </div>
 
-            <dl className="grid gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-1">
+            <dl className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-1">
               {contactDetails.map((detail) => (
                 <div
                   key={detail.label}
@@ -72,7 +76,7 @@ export default function ContactPage() {
                     <dt className="text-xs tracking-[0.12em] text-muted-foreground uppercase">
                       {detail.label}
                     </dt>
-                    <dd className="break-words text-base text-foreground">
+                    <dd className="flex flex-wrap items-center gap-x-3 gap-y-2 break-words text-base text-foreground">
                       {detail.label === "Resume" ? (
                         <ResumeButton
                           variant="text"
@@ -94,21 +98,58 @@ export default function ContactPage() {
                       ) : (
                         detail.value
                       )}
+                      {"whatsappHref" in detail && detail.whatsappHref && (
+                        <a
+                          href={detail.whatsappHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-motion-icon-group
+                          className="inline-flex items-center gap-1 border border-border-strong px-2 py-1 text-xs text-brand transition-colors hover:border-brand hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        >
+                          WHATSAPP
+                          <ArrowUpRight trigger="parent-hover" size={13} />
+                        </a>
+                      )}
                     </dd>
                   </div>
                 </div>
               ))}
             </dl>
+
+            <section
+              aria-labelledby="map-heading"
+              className="flex flex-col gap-3"
+            >
+              <div className="flex flex-col gap-2">
+                <p className="text-xs tracking-[0.16em] text-brand">LOCATION</p>
+                <h3
+                  id="map-heading"
+                  className="text-lg font-light text-foreground sm:text-xl"
+                >
+                  Dubai, UAE
+                </h3>
+              </div>
+              <div className="aspect-[2/1] max-h-48 overflow-hidden border border-border bg-surface">
+                <iframe
+                  title="Map showing Dubai, United Arab Emirates"
+                  src="https://maps.google.com/maps?q=Dubai%2C%20UAE&z=11&output=embed"
+                  className="h-full w-full border-0 grayscale transition-[filter] duration-500 hover:grayscale-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            </section>
           </div>
 
           <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               <p className="text-xs tracking-[0.16em] text-brand">MESSAGE</p>
               <h2 className="text-2xl font-light text-foreground sm:text-3xl">
                 Send me a note
               </h2>
               <p className="text-muted text-xs">
-                Although noone really uses these forms so you can just reach me
+                Although no one really uses these forms so you can just reach me
                 via{" "}
                 <Link
                   className="underline"
@@ -120,28 +161,6 @@ export default function ContactPage() {
               </p>
             </div>
             <ContactForm />
-          </div>
-        </section>
-
-        <section aria-labelledby="map-heading" className="flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
-            <p className="text-xs tracking-[0.16em] text-brand">LOCATION</p>
-            <h2
-              id="map-heading"
-              className="text-2xl font-light text-foreground sm:text-3xl"
-            >
-              Based in Dubai, UAE
-            </h2>
-          </div>
-          <div className="aspect-[16/9] overflow-hidden border border-border-strong bg-surface sm:aspect-[2.4]">
-            <iframe
-              title="Map showing Dubai, United Arab Emirates"
-              src="https://maps.google.com/maps?q=Dubai%2C%20UAE&z=11&output=embed"
-              className="h-full w-full border-0 grayscale transition-[filter] duration-500 hover:grayscale-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
           </div>
         </section>
       </div>
