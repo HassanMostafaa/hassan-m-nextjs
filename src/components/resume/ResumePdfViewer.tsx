@@ -16,7 +16,9 @@ export default function ResumePdfViewer() {
 
   const updateWidth = useCallback(() => {
     if (!containerRef.current) return;
-    setPageWidth(Math.max(0, Math.floor(containerRef.current.clientWidth - 32)));
+    setPageWidth(
+      Math.max(0, Math.floor(containerRef.current.clientWidth - 32)),
+    );
   }, []);
 
   useEffect(() => {
@@ -33,7 +35,9 @@ export default function ResumePdfViewer() {
     >
       {error ? (
         <div className="flex min-h-64 flex-col items-center justify-center gap-3 px-5 text-center">
-          <p className="text-sm text-muted-foreground">The resume could not be displayed.</p>
+          <p className="text-sm text-muted-foreground">
+            The RÉSUME could not be displayed.
+          </p>
           <a
             className="text-sm text-brand underline underline-offset-4"
             href="/resume.pdf"
@@ -50,7 +54,7 @@ export default function ResumePdfViewer() {
           onLoadError={() => setError(true)}
           loading={
             <div className="flex min-h-64 items-center justify-center text-sm text-muted-foreground">
-              Loading resume…
+              Loading RÉSUME…
             </div>
           }
           error={null}

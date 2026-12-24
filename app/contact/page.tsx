@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-motion";
+import { ArrowUpRight, FileText, Mail, Phone } from "lucide-motion";
 import { ContactForm } from "@/src/components/contact/ContactForm";
 import { pageMetadata } from "@/src/data/site";
 import { ResumeButton } from "@/src/components/resume/ResumeButton";
@@ -26,8 +26,8 @@ const contactDetails = [
   },
   // { label: "Location", value: "Dubai, UAE", icon: MapPin },
   {
-    label: "Resume",
-    value: "View resume",
+    label: "RÉSUME",
+    value: "View RÉSUME",
     icon: FileText,
   },
 ];
@@ -77,7 +77,7 @@ export default function ContactPage() {
                       {detail.label}
                     </dt>
                     <dd className="flex flex-wrap items-center gap-x-3 gap-y-2 break-words text-base text-foreground">
-                      {detail.label === "Resume" ? (
+                      {detail.label === "RÉSUME" ? (
                         <ResumeButton
                           variant="text"
                           size="sm"

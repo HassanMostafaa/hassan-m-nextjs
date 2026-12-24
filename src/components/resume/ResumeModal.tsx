@@ -12,7 +12,7 @@ const ResumePdfViewer = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-muted-foreground">
-        Loading resume…
+        Loading RÉSUME…
       </div>
     ),
   },
@@ -62,7 +62,7 @@ export function ResumeModal() {
             id="resume-modal-title"
             className="text-sm font-medium tracking-[0.12em] text-foreground sm:text-base"
           >
-            HASSAN MOHAMED · RESUME
+            HASSAN MOHAMED · RÉSUME
           </h2>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <a
@@ -72,12 +72,12 @@ export function ResumeModal() {
               data-motion-icon-group
               className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-brand"
             >
-              DOWNLOAD <ArrowUpRight trigger="parent-hover" size={14} />
+              DOWNLOAD RÉSUME <ArrowUpRight trigger="parent-hover" size={14} />
             </a>
             <button
               ref={closeButtonRef}
               type="button"
-              aria-label="Close resume viewer"
+              aria-label="Close RÉSUME viewer"
               onClick={closeResume}
               className="flex size-9 items-center justify-center border border-border-strong text-muted transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >

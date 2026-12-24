@@ -80,7 +80,7 @@ export function Footer() {
               variant="secondary"
               endIcon={<ArrowUpRight size={16} trigger="parent-hover" />}
             >
-              RESUME
+              RÉSUME
             </ResumeButton>
             {socialLinks.map(({ label, href }) => (
               <Button

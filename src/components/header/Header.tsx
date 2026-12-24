@@ -21,8 +21,18 @@ export const Header: React.FunctionComponent = () => {
       <div className="flex min-h-15 flex-col gap-6 border border-border-strong bg-background/90 p-3 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:bg-background/45 sm:p-3">
         <div className="flex items-center justify-between sm:contents">
           <Link title="Home" href="/" aria-label="Home" className="shrink-0">
-            <Image src={logo} alt="" className="hidden h-10 w-auto sm:block" />
-            <Image src={logoSmall} alt="" className="h-9 w-auto sm:hidden" />
+            <Image
+              src={logo}
+              alt=""
+              data-header-logo="desktop"
+              className="hidden h-10 w-auto sm:block"
+            />
+            <Image
+              src={logoSmall}
+              alt=""
+              data-header-logo="mobile"
+              className="h-9 w-auto sm:hidden"
+            />
           </Link>
 
           <div className="flex shrink-0 items-center gap-2 sm:order-3 sm:gap-3">
@@ -33,7 +43,7 @@ export const Header: React.FunctionComponent = () => {
                 endIcon={<ArrowRightIcon ref={secondaryCTARef} size={20} />}
                 variant="secondary"
               >
-                RESUME
+                RÉSUME
               </ResumeButton>
             </span>
             <Button href="/contact">LET’S TALK</Button>

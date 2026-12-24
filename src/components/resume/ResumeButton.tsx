@@ -15,7 +15,7 @@ interface ResumeButtonProps {
 }
 
 export function ResumeButton({
-  children = "RESUME",
+  children = "RÉSUME",
   variant = "secondary",
   size = "md",
   className,
